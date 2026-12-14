@@ -100,7 +100,6 @@ export const Layout: FC<LayoutProps> = ({
                 </ul>
               </div>
             </div>
-            <p class="farewell">You are not alone.</p>
             <div class="legal">
               <span>© 2026 YANA Ministry. All rights reserved.</span>
               <span>Privacy · Accessibility · [Charity registration no.]</span>
