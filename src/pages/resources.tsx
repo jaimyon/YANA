@@ -18,38 +18,6 @@ export function ResourcesPage() {
         </div>
       </section>
 
-      {/* ======================= FOUR-UP CARDS ======================= */}
-      <section class="reveal" style="padding-top:0">
-        <div class="wrap">
-          <div class="cards-4">
-            <a class="ccard" href="#right-relationship" style="text-decoration:none">
-              <span class="idx">01</span>
-              <h3>A Right Relationship</h3>
-              <p>A personalized collection of daily reflections drawn from four years of YANA's weekly encouragement messages.</p>
-              <span class="link">Read more — $15 →</span>
-            </a>
-            <a class="ccard" href="#praying-with-god" style="text-decoration:none">
-              <span class="idx">02</span>
-              <h3>Praying with God</h3>
-              <p>Gaining a deeper understanding of the LORD's Prayer — who God is, what He does, and why He is our focus.</p>
-              <span class="link">Read more — $5 →</span>
-            </a>
-            <a class="ccard" href="#praise-be-to-god" style="text-decoration:none">
-              <span class="idx">03</span>
-              <h3>Praise Be to God</h3>
-              <p>31 days of prayer and praise, written to worship the LORD by giving utterance to His worthiness.</p>
-              <span class="link">Read more — $5 →</span>
-            </a>
-            <a class="ccard" href="#other-suggestions" style="text-decoration:none">
-              <span class="idx">04</span>
-              <h3>Other Suggestions</h3>
-              <p>A few trusted tools worth having on your shelf — concordances, study Bibles, and more.</p>
-              <span class="link">See the list →</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ======================= A RIGHT RELATIONSHIP ======================= */}
       <section class="reveal" id="right-relationship">
         <div class="wrap split">
@@ -71,7 +39,7 @@ export function ResourcesPage() {
               <li>Organized into four sections of spiritual growth</li>
               <li>$15 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
               Order this book
             </a>
           </div>
@@ -109,7 +77,7 @@ export function ResourcesPage() {
               <li>Answers three questions: Who, What, and Why of God</li>
               <li>$5 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
               Order this book
             </a>
           </div>
@@ -151,7 +119,7 @@ export function ResourcesPage() {
               <li>A lifetime practice, not just a one-time read</li>
               <li>$5 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
               Order this book
             </a>
           </div>
