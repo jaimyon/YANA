@@ -28,7 +28,7 @@ export function PrayerGardenPage({ prayers }: { prayers: PrayerRow[] }) {
           </span>
           <h1>Share it here. We'll carry it together.</h1>
           <p class="lede center" style="margin-left:auto;margin-right:auto">
-            These are real requests. Add yours and say a prayer or lift some praise for someone else. Please know that our prayer team reads
+            These are real requests. Add yours and say a prayer or lift some praise for someone else. Please know that we read
             every single one, every morning.
           </p>
         </div>
@@ -59,7 +59,7 @@ export function PrayerGardenPage({ prayers }: { prayers: PrayerRow[] }) {
                 <button class="btn btn-solid" type="submit" style="margin-top:18px;width:100%;justify-content:center">
                   Share a request
                 </button>
-                <p class="fine">Our prayer team reads every request, every morning, and approves it before it appears here.</p>
+                <p class="fine">We read every request, every morning, and approve it before it appears here.</p>
                 <p class="fine" id="pwStatus" style="display:none"></p>
               </form>
             </div>
