@@ -81,7 +81,7 @@ export function AboutPage() {
             <div class="board-grid">
               <div class="board-card">
                 <div class="board-avatar">
-                  <img src={IMAGES.boardRosalindYoder} alt="Gilda Taylor" style="object-position:65% 25%" />
+                  <img src={IMAGES.boardGildaTaylor} alt="Gilda Taylor" style="object-position:50% 20%" />
                 </div>
                 <h3>Gilda Taylor</h3>
                 <span class="board-role">President</span>
@@ -89,7 +89,7 @@ export function AboutPage() {
               </div>
               <div class="board-card">
                 <div class="board-avatar">
-                  <img src={IMAGES.boardTyanParkerDominguez} alt="Rosalind Yoder" style="object-position:50% 35%" />
+                  <img src={IMAGES.boardRosalindYoder} alt="Rosalind Yoder" style="object-position:65% 25%" />
                 </div>
                 <h3>Rosalind Yoder</h3>
                 <span class="board-role">Vice President</span>
