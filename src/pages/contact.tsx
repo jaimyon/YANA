@@ -123,7 +123,7 @@ export function ContactPage() {
               <button class="btn btn-solid" type="submit" id="connectSubmit" style="margin-top:20px;width:100%;justify-content:center">
                 Send it
               </button>
-              <p class="fine" id="connectFine" style="font-size:11.2px">
+              <p class="fine" id="connectFine" style="font-size:13.6px">
                 We'll never share your info. Usually a reply within 1–2 days.
               </p>
             </form>
