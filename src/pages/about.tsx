@@ -83,25 +83,25 @@ export function AboutPage() {
                 <div class="board-avatar">
                   <img src={IMAGES.boardRosalindYoder} alt="Rosalind Yoder" style="object-position:65% 25%" />
                 </div>
-                <h3>Rosalind Yoder</h3>
-                <span class="board-role">Board Chair</span>
+                <h3>Gilda Taylor</h3>
+                <span class="board-role">President</span>
                 <p>[Placeholder] Serving YANA Ministries since its founding, guiding vision and strategy.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
                   <img src={IMAGES.boardTyanParkerDominguez} alt="Tyan Arii Parker-Dominguez" style="object-position:50% 35%" />
                 </div>
-                <h3>Tyan Parker-Dominguez</h3>
-                <span class="board-role">Vice Chair</span>
-                <p>[Placeholder] Brings years of nonprofit leadership experience to the board.</p>
+                <h3>Rosalind Yoder</h3>
+                <span class="board-role">Vice President</span>
+                <p>[Placeholder] Serving YANA Ministries since its founding, guiding vision and strategy.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
                   <img src={IMAGES.boardTzanParker} alt="Tzan Arii Parker" style="object-position:50% 30%" />
                 </div>
                 <h3>Tzan Parker</h3>
-                <span class="board-role">Treasurer</span>
-                <p>[Placeholder] Oversees financial stewardship and accountability for the ministry.</p>
+                <span class="board-role">Director</span>
+                <p>[Placeholder] Oversees day to day needs and manages assets for the ministry.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
