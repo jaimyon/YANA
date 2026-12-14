@@ -19,38 +19,6 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* ======================= FOUR-UP CARDS ======================= */}
-      <section class="reveal" style="padding-top:0">
-        <div class="wrap">
-          <div class="cards-4">
-            <a class="ccard" href="#daily-email" style="text-decoration:none">
-              <span class="idx">01</span>
-              <h3>Daily Email Message</h3>
-              <p>[Placeholder] Sign up to receive a thoughtful and encouraging devotional message in your inbox each day to inspire your faith and carry you through whatever today holds.</p>
-              <span class="link">Sign up for daily email →</span>
-            </a>
-            <a class="ccard" href="#booklet" style="text-decoration:none">
-              <span class="idx">02</span>
-              <h3>Monthly Messages Booklet</h3>
-              <p>[Placeholder] For those who enjoy a printed, day-by-day booklet, YANA is happy to mail one directly to your home each month — no inbox required, just a quiet moment with the Word.</p>
-              <span class="link">Request the booklet →</span>
-            </a>
-            <a class="ccard" href="#retreat" style="text-decoration:none">
-              <span class="idx">03</span>
-              <h3>Annual Ladies Retreat</h3>
-              <p>[Placeholder] Each year we invite women to step away from the busyness of everyday life and gather for a weekend of spiritual renewal, honest conversation, and rest.</p>
-              <span class="link">Learn about the retreat →</span>
-            </a>
-            <a class="ccard" href="#speaker" style="text-decoration:none">
-              <span class="idx">04</span>
-              <h3>Event Speaker</h3>
-              <p>[Placeholder] Looking for a speaker for your church event, women's gathering, or conference? Our founder and team are available to share a message of hope and encouragement.</p>
-              <span class="link">Request a speaker →</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ======================= SPLIT — Daily Email / Booklet ======================= */}
       <section class="reveal" id="daily-email">
         <div class="wrap split">
