@@ -36,7 +36,7 @@ export function ServicesPage() {
               <li>Short, Scripture-rooted reflections</li>
               <li>Free, always — unsubscribe anytime</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=updates" data-set-reason="updates">
+            <a class="btn btn-solid" href="/contact?reason=updates" data-set-reason="updates">
               Sign up for daily email
             </a>
           </div>
@@ -72,7 +72,7 @@ export function ServicesPage() {
               <li>A full month of day-by-day reflections</li>
               <li>A quiet gift for someone who needs one</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=updates" data-set-reason="updates">
+            <a class="btn btn-solid" href="/contact?reason=updates" data-set-reason="updates">
               Request the booklet
             </a>
           </div>
@@ -118,7 +118,7 @@ export function ServicesPage() {
               website, through email and postal mail, and on our social media pages. We look forward to
               welcoming you for another beautiful weekend of faith, fellowship, and spiritual renewal!
             </p>
-            <a class="btn btn-ghost" href="/ladies-retreat">
+            <a class="btn btn-solid" href="/ladies-retreat">
               More Information
             </a>
           </div>
@@ -150,7 +150,7 @@ export function ServicesPage() {
               <li>Topics on faith, healing, and restoration</li>
               <li>Available for in-person and virtual events</li>
             </ul>
-            <a class="btn btn-ghost" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
               Request a speaker
             </a>
           </div>
