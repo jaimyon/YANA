@@ -81,15 +81,15 @@ export function AboutPage() {
             <div class="board-grid">
               <div class="board-card">
                 <div class="board-avatar">
-                  <img src={IMAGES.boardRosalindYoder} alt="Rosalind Yoder" style="object-position:65% 25%" />
+                  <img src={IMAGES.boardRosalindYoder} alt="Gilda Taylor" style="object-position:65% 25%" />
                 </div>
                 <h3>Gilda Taylor</h3>
                 <span class="board-role">President</span>
-                <p>[Placeholder] Serving YANA Ministries since its founding, guiding vision and strategy.</p>
+                <p>[Placeholder] Founder and visionary of YANA Ministries.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
-                  <img src={IMAGES.boardTyanParkerDominguez} alt="Tyan Arii Parker-Dominguez" style="object-position:50% 35%" />
+                  <img src={IMAGES.boardTyanParkerDominguez} alt="Rosalind Yoder" style="object-position:50% 35%" />
                 </div>
                 <h3>Rosalind Yoder</h3>
                 <span class="board-role">Vice President</span>
