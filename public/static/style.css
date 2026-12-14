@@ -100,6 +100,10 @@ header.nav.stuck{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(74,5
 .nav .btn{padding:12px 22px}
 .navtoggle{display:none;background:none;border:none;font-size:24px;color:var(--cocoa);cursor:pointer;line-height:1}
 .navlinks-cta{display:none}
+.header-social{display:flex;gap:10px;flex:none}
+.header-social a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--sand);color:var(--cocoa);transition:background .2s,color .2s,transform .2s}
+.header-social a:hover{background:var(--orange);color:#fff;transform:translateY(-2px)}
+.header-social svg{width:16px;height:16px;fill:currentColor}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:62px 0 0;text-align:center}
