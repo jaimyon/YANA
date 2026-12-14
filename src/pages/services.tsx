@@ -113,7 +113,6 @@ export function ServicesPage() {
               I Need You, and I Am the One Your Heart Loves.
             </p>
             <p style="color:var(--cocoa-soft)">
-              Our next Ladies Retreat will be held September 10–12, 2027, at Camp Allen in Navasota, Texas.
               Details regarding the retreat theme, registration, cost, and payment will be shared on our
               website, through email and postal mail, and on our social media pages. We look forward to
               welcoming you for another beautiful weekend of faith, fellowship, and spiritual renewal!
