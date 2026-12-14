@@ -81,31 +81,51 @@ export function LadiesRetreatPage() {
           <div class="notes">
             <div class="note">
               <p>
-                "I came in exhausted and left with my heart so full. The worship alone was
-                worth the drive — but it was the friendships that changed me."
-              </p>
-              <div class="who">— Retreat guest, 2024</div>
-            </div>
-            <div class="note">
-              <p>
-                "I didn't know anyone when I arrived. By the end of the weekend, I had a whole
-                table of sisters praying for me by name."
+                "I was able to relax adn let God minister to me."
               </p>
               <div class="who">— Retreat guest, 2023</div>
             </div>
             <div class="note">
               <p>
-                "This retreat gave me space to finally exhale. God met me there in a way I
-                still carry with me today."
+                "It gave me ample tiem to fix my eyes on Jesus."
+              </p>
+              <div class="who">— Retreat guest, 2023</div>
+            </div>
+            <div class="note">
+              <p>
+                "God was here!"
               </p>
               <div class="who">— Retreat guest, 2024</div>
             </div>
             <div class="note">
               <p>
-                "Every year I say I don't have time, and every year it turns out to be exactly
-                what I needed. I'm already counting down to the next one."
+                "God gave me a change of heart for something I was dealing with."
               </p>
               <div class="who">— Retreat guest, 2022</div>
+            </div>
+            <div class="note">
+              <p>
+                "I needed to be renewed and I loved every minute, especially the music."
+              </p>
+              <div class="who">— Retreat guest, 2024</div>
+            </div>
+            <div class="note">
+              <p>
+                "I appreciated spending quiet time in prayer."
+              </p>
+              <div class="who">— Retreat guest, 2024</div>
+            </div>
+            <div class="note">
+              <p>
+                "It was an opportunity to unplug from the stress and busyness of the day-to-day adn to pursue rest and peace and God's love for me."
+              </p>
+              <div class="who">— Retreat guest, 2024</div>
+            </div>
+            <div class="note">
+              <p>
+                "I liked meeting the lovely ladies and just about everything else!"
+              </p>
+              <div class="who">— Retreat guest, 2024</div>
             </div>
           </div>
           <p class="pull-quote" style="text-align:center;margin-top:44px">
