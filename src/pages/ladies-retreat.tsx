@@ -12,8 +12,7 @@ export function LadiesRetreatPage() {
           </span>
           <h1>Step away for a weekend. Come back renewed.</h1>
           <p class="lede center" style="margin-left:auto;margin-right:auto">
-            September 10–12, 2027 · Camp Allen, Navasota, Texas. A weekend of worship, rest,
-            and real conversation with women who will remember your name long after the
+            A weekend of worship, rest, and real conversation with women who will remember your name long after the
             weekend ends.
           </p>
         </div>
@@ -44,7 +43,7 @@ export function LadiesRetreatPage() {
             <img src={IMAGES.retreatHeroFellowship} alt="Three women laughing together outdoors" />
             <div class="badge">
               <b>2027</b>
-              <span>Sept 10–12 · Camp Allen</span>
+              <span>Ladies Retreat</span>
             </div>
           </figure>
         </div>
