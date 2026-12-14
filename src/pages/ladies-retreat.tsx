@@ -134,66 +134,6 @@ export function LadiesRetreatPage() {
         </div>
       </section>
 
-      {/* ======================= SIGN-UP FORM ======================= */}
-      <section class="reveal" id="signup">
-        <div class="wrap" style="max-width:640px">
-          <div class="sec-head" style="text-align:center">
-            <span class="kicker" style="justify-content:center">
-              Save your spot
-            </span>
-            <h2>Let us know you're interested.</h2>
-            <p class="lede center" style="margin-top:14px">
-              Registration details for September 10–12, 2027 will be sent directly to you.
-              Sign up below and we'll make sure you're among the first to know.
-            </p>
-          </div>
-
-          <div class="pane warm" style="padding:38px 36px;margin-top:36px">
-            <form id="retreatSignupForm">
-              <div class="field row">
-                <div>
-                  <label for="rsName">Name</label>
-                  <input id="rsName" name="name" type="text" required placeholder="Your full name" />
-                </div>
-                <div>
-                  <label for="rsEmail">Email</label>
-                  <input id="rsEmail" name="email" type="email" required placeholder="you@email.com" />
-                </div>
-              </div>
-              <div class="field row">
-                <div>
-                  <label for="rsPhone">Phone (optional)</label>
-                  <input id="rsPhone" name="phone" type="tel" placeholder="(555) 555-5555" />
-                </div>
-                <div>
-                  <label for="rsGuests">Number attending</label>
-                  <input id="rsGuests" name="guests" type="number" min="1" value="1" required />
-                </div>
-              </div>
-              <div class="field">
-                <label for="rsMessage">Anything you'd like us to know? (optional)</label>
-                <textarea id="rsMessage" name="message" rows={3} placeholder="Dietary needs, roommate requests, questions..."></textarea>
-              </div>
-              <button class="btn btn-solid" type="submit" id="retreatSignupSubmit" style="margin-top:20px;width:100%;justify-content:center">
-                Sign me up
-              </button>
-              <p class="fine">
-                We'll never share your info. You'll hear from us by email with full registration
-                and payment details as the retreat approaches.
-              </p>
-            </form>
-
-            <div class="form-success" id="retreatSignupSuccess">
-              <div class="icon">🙏</div>
-              <h3 style="color:#fff">You're on the list — thank you!</h3>
-              <p style="color:#D9C3AA;margin-top:8px">
-                We'll be in touch with full details as the retreat gets closer. We can't wait
-                to see you there.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   )
 }
