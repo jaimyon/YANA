@@ -274,6 +274,13 @@ section{padding:84px 0}
 .form-success.show{display:block}
 .form-success .icon{font-size:40px;margin-bottom:12px}
 
+/* ---------- order form (Resources page) ---------- */
+.order-book-pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.order-book-pill{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:12.6px;font-weight:650;cursor:pointer;background:#fff;color:var(--cocoa);transition:all .18s}
+.order-book-pill.active,.order-book-pill:hover{background:var(--terra);color:#fff;border-color:var(--terra)}
+.order-total{font-size:13.6px;color:var(--cocoa-soft);margin-top:10px}
+.order-total b{color:var(--cocoa)}
+
 /* ---------- footer (shared on every page) ---------- */
 footer{background:var(--cream-deep);border-top:1px solid var(--line)}
 .footer-cta{background:var(--brown);color:#F6E7D5;padding:80px 0}

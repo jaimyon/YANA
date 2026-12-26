@@ -245,6 +245,17 @@ app.get('/api/admin/contacts', async (c) => {
   }
 })
 
+app.get('/api/admin/book-orders', async (c) => {
+  try {
+    const { results } = await c.env.DB.prepare(
+      'SELECT id, book, quantity, name, email, address, message, created_at FROM book_orders ORDER BY created_at DESC LIMIT 200'
+    ).all()
+    return c.json({ ok: true, orders: results || [] })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
 // ======================= PUBLIC API ROUTES =======================
 
 app.post('/api/prayer-requests', async (c) => {
@@ -348,6 +359,39 @@ app.post('/api/retreat-signup', async (c) => {
       'INSERT INTO retreat_signups (name, email, phone, guests, message) VALUES (?, ?, ?, ?, ?)'
     )
       .bind(name, email, phone, guests, message)
+      .run()
+
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.post('/api/book-orders', async (c) => {
+  try {
+    const body = await c.req.json()
+    const book = (body.book || '').toString().trim().slice(0, 200)
+    const quantityNum = parseInt(body.quantity, 10)
+    const quantity = Number.isFinite(quantityNum) && quantityNum > 0 ? quantityNum : 1
+    const name = (body.name || '').toString().trim().slice(0, 120)
+    const email = (body.email || '').toString().trim().slice(0, 200)
+    const address = (body.address || '').toString().trim().slice(0, 300) || null
+    const message = (body.message || '').toString().trim().slice(0, 1000) || null
+
+    if (!book) {
+      return c.json({ ok: false, error: 'Please choose a book.' }, 400)
+    }
+    if (!name) {
+      return c.json({ ok: false, error: 'Name is required.' }, 400)
+    }
+    if (!email) {
+      return c.json({ ok: false, error: 'Email is required.' }, 400)
+    }
+
+    await c.env.DB.prepare(
+      'INSERT INTO book_orders (book, quantity, name, email, address, message) VALUES (?, ?, ?, ?, ?, ?)'
+    )
+      .bind(book, quantity, name, email, address, message)
       .run()
 
     return c.json({ ok: true })

@@ -339,6 +339,103 @@
     });
   }
 
+  // ---- resources page: book order form ----
+  var orderForm = document.getElementById('bookOrderForm');
+  if (orderForm) {
+    var orderBookPick = document.getElementById('orderBookPick');
+    var orderBookInput = document.getElementById('orderBookInput');
+    var orderQuantity = document.getElementById('orderQuantity');
+    var orderTotal = document.getElementById('orderTotal');
+    var orderStatus = document.getElementById('orderStatus');
+    var currentPrice = 0;
+
+    var updateTotal = function () {
+      var qty = parseInt(orderQuantity.value, 10) || 0;
+      if (currentPrice > 0 && qty > 0) {
+        orderTotal.style.display = '';
+        orderTotal.innerHTML = 'Total: <b>$' + (currentPrice * qty).toFixed(2) + '</b>';
+      } else {
+        orderTotal.style.display = 'none';
+      }
+    };
+
+    var selectBook = function (pill) {
+      orderBookPick.querySelectorAll('.order-book-pill').forEach(function (p) {
+        p.classList.toggle('active', p === pill);
+      });
+      orderBookInput.value = pill.getAttribute('data-book');
+      currentPrice = parseFloat(pill.getAttribute('data-price')) || 0;
+      updateTotal();
+    };
+
+    orderBookPick.querySelectorAll('.order-book-pill').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        selectBook(pill);
+      });
+    });
+    orderQuantity.addEventListener('input', updateTotal);
+
+    // "Order this book" buttons on each book section deep-link here and
+    // preselect the matching book pill.
+    document.querySelectorAll('.order-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var bookName = link.getAttribute('data-order-book');
+        if (!bookName) return;
+        var match = null;
+        orderBookPick.querySelectorAll('.order-book-pill').forEach(function (pill) {
+          if (pill.getAttribute('data-book') === bookName) match = pill;
+        });
+        if (match) selectBook(match);
+      });
+    });
+
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!orderBookInput.value) {
+        orderStatus.textContent = 'Please choose a book above.';
+        return;
+      }
+      var submitBtn = document.getElementById('orderSubmit');
+      var original = submitBtn.textContent;
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+      orderStatus.textContent = '';
+
+      var payload = {
+        book: orderBookInput.value,
+        quantity: orderQuantity.value,
+        name: document.getElementById('orderName').value,
+        email: document.getElementById('orderEmail').value,
+        address: document.getElementById('orderAddress').value,
+        message: document.getElementById('orderMessage').value,
+      };
+
+      fetch('/api/book-orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (data) {
+          if (data && data.ok) {
+            orderForm.style.display = 'none';
+            document.getElementById('orderSuccess').classList.add('show');
+          } else {
+            orderStatus.textContent = (data && data.error) || 'Something went wrong. Please try again.';
+          }
+        })
+        .catch(function () {
+          orderStatus.textContent = 'Something went wrong. Please try again.';
+        })
+        .finally(function () {
+          submitBtn.textContent = original;
+          submitBtn.disabled = false;
+        });
+    });
+  }
+
   // ---- about page: leadership tabs (Founder / Board of Directors) ----
   var leaderTabs = document.getElementById('leaderTabs');
   if (leaderTabs) {

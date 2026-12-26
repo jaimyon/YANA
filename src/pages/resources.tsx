@@ -39,7 +39,7 @@ export function ResourcesPage() {
               <li>Organized into four sections of spiritual growth</li>
               <li>$15 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid order-link" href="#order-form" data-order-book="A Right Relationship: A Personalized Collection of Daily Reflections">
               Order this book
             </a>
           </div>
@@ -77,7 +77,7 @@ export function ResourcesPage() {
               <li>Answers three questions: Who, What, and Why of God</li>
               <li>$5 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid order-link" href="#order-form" data-order-book="Praying with God: Gaining a Deeper Understanding of the LORD's Prayer">
               Order this book
             </a>
           </div>
@@ -119,7 +119,7 @@ export function ResourcesPage() {
               <li>A lifetime practice, not just a one-time read</li>
               <li>$5 — reach out below to order your copy</li>
             </ul>
-            <a class="btn btn-solid" href="/contact?reason=question" data-set-reason="question">
+            <a class="btn btn-solid order-link" href="#order-form" data-order-book="Praise Be to God: 31 Days of Prayer and Praise">
               Order this book
             </a>
           </div>
@@ -160,6 +160,81 @@ export function ResourcesPage() {
             <div class="note">
               <p>A Journal</p>
               <span class="who">A place to write your own reflections and prayers</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================= ORDER FORM ======================= */}
+      <section class="reveal" id="order-form" style="background:var(--sand);border-top:1px solid var(--line)">
+        <div class="wrap" style="max-width:640px">
+          <div style="text-align:center;margin-bottom:34px">
+            <span class="kicker" style="justify-content:center">Order a book</span>
+            <h2>Order one of our books.</h2>
+            <p class="lede" style="margin-top:14px">
+              Pick a book below, let us know how many copies you'd like, and where to send
+              them — we'll follow up to arrange payment and delivery.
+            </p>
+          </div>
+          <div class="pane" style="padding:36px 32px">
+            <form id="bookOrderForm">
+              <label style="font-size:11.2px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa-soft);display:block;margin-bottom:10px">
+                Which book?
+              </label>
+              <div class="order-book-pick" id="orderBookPick">
+                <button type="button" class="order-book-pill" data-book="A Right Relationship: A Personalized Collection of Daily Reflections" data-price="15">
+                  A Right Relationship — $15
+                </button>
+                <button type="button" class="order-book-pill" data-book="Praying with God: Gaining a Deeper Understanding of the LORD's Prayer" data-price="5">
+                  Praying with God — $5
+                </button>
+                <button type="button" class="order-book-pill" data-book="Praise Be to God: 31 Days of Prayer and Praise" data-price="5">
+                  Praise Be to God — $5
+                </button>
+              </div>
+              <input type="hidden" id="orderBookInput" name="book" required />
+
+              <div class="field">
+                <label for="orderQuantity">Quantity</label>
+                <input id="orderQuantity" name="quantity" type="number" min="1" value="1" required />
+              </div>
+              <p class="order-total" id="orderTotal" style="display:none"></p>
+
+              <div class="field">
+                <label for="orderName">Name</label>
+                <input id="orderName" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="orderEmail">Email</label>
+                <input id="orderEmail" name="email" type="email" placeholder="you@email.com" required />
+              </div>
+              <div class="field">
+                <label for="orderAddress">Mailing address</label>
+                <textarea
+                  id="orderAddress"
+                  name="address"
+                  rows={2}
+                  placeholder="Street, city, state, ZIP"
+                  required
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="orderMessage">Note (optional)</label>
+                <textarea id="orderMessage" name="message" rows={2} placeholder="Anything else we should know?"></textarea>
+              </div>
+
+              <button class="btn btn-solid" type="submit" id="orderSubmit" style="margin-top:20px;width:100%;justify-content:center">
+                Place order
+              </button>
+              <p class="fine" id="orderStatus"></p>
+            </form>
+
+            <div class="form-success" id="orderSuccess">
+              <div class="icon">📚</div>
+              <h3>Order received — thank you!</h3>
+              <p style="color:var(--cocoa-soft);margin-top:8px">
+                We'll be in touch soon to arrange payment and delivery.
+              </p>
             </div>
           </div>
         </div>
