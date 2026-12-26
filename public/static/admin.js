@@ -130,6 +130,108 @@
       });
   }
 
+  // ---- contact form messages ----
+  var contactUnreadList = document.getElementById('contactUnreadList');
+  var contactReadList = document.getElementById('contactReadList');
+  var contactUnreadCount = document.getElementById('contactUnreadCount');
+  var contactReadCount = document.getElementById('contactReadCount');
+  var contactTemplate = document.getElementById('contactCardTemplate');
+
+  var REASON_LABELS = {
+    question: '💬 Question',
+    volunteer: '🙌 Volunteer',
+    give: '🧡 Support YANA',
+    prayer: '🕊️ Prayer request',
+    updates: '📬 Updates',
+  };
+
+  function renderContactCard(msg, mode) {
+    var node = contactTemplate.content.cloneNode(true);
+    var card = node.querySelector('.admin-card');
+    var tag = node.querySelector('.admin-tag-reason');
+    tag.textContent = REASON_LABELS[msg.reason] || msg.reason || 'Message';
+
+    var lines = [];
+    if (msg.message) lines.push(msg.message);
+    if (msg.email) lines.push('Email: ' + msg.email);
+    if (msg.address) lines.push('Address: ' + msg.address);
+    node.querySelector('.admin-card-message').textContent = lines.join('\n');
+    node.querySelector('.admin-card-message').style.whiteSpace = 'pre-line';
+
+    node.querySelector('.admin-card-who').textContent = '— ' + (msg.name || 'Anonymous');
+    node.querySelector('.admin-card-when').textContent = timeAgo(msg.created_at);
+
+    var actions = node.querySelector('.admin-card-actions');
+
+    if (mode === 'unread') {
+      actions.appendChild(
+        makeButton('Mark read', 'admin-btn-approve', function () {
+          setBusy(card, true);
+          fetch('/api/admin/contacts/' + msg.id + '/read', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function () { loadContacts(); })
+            .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+        })
+      );
+    } else {
+      actions.appendChild(
+        makeButton('Mark unread', 'admin-btn-unpublish', function () {
+          setBusy(card, true);
+          fetch('/api/admin/contacts/' + msg.id + '/unread', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function () { loadContacts(); })
+            .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+        })
+      );
+    }
+    actions.appendChild(
+      makeButton('Delete', 'admin-btn-delete', function () {
+        if (!confirm('Delete this message permanently?')) return;
+        setBusy(card, true);
+        fetch('/api/admin/contacts/' + msg.id, { method: 'DELETE' })
+          .then(function (r) { return r.json(); })
+          .then(function () { loadContacts(); })
+          .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+      })
+    );
+
+    return node;
+  }
+
+  function loadContacts() {
+    if (!contactUnreadList || !contactReadList) return;
+    fetch('/api/admin/contacts')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var all = (data && data.contacts) || [];
+        var unread = all.filter(function (m) { return !m.is_read; });
+        var read = all.filter(function (m) { return !!m.is_read; });
+
+        contactUnreadCount.textContent = unread.length;
+        contactReadCount.textContent = read.length;
+
+        contactUnreadList.innerHTML = '';
+        if (unread.length === 0) {
+          contactUnreadList.innerHTML = '<p class="admin-empty">No unread messages.</p>';
+        } else {
+          unread.forEach(function (m) { contactUnreadList.appendChild(renderContactCard(m, 'unread')); });
+        }
+
+        contactReadList.innerHTML = '';
+        if (read.length === 0) {
+          contactReadList.innerHTML = '<p class="admin-empty">No read messages yet.</p>';
+        } else {
+          read.forEach(function (m) { contactReadList.appendChild(renderContactCard(m, 'read')); });
+        }
+      })
+      .catch(function () {
+        contactUnreadList.innerHTML = '<p class="admin-empty">Could not load messages.</p>';
+        contactReadList.innerHTML = '';
+      });
+  }
+
+  loadContacts();
+
   var addForm = document.getElementById('adminAddForm');
   if (addForm) {
     addForm.addEventListener('submit', function (e) {

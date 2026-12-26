@@ -237,9 +237,39 @@ app.delete('/api/admin/prayers/:id', async (c) => {
 app.get('/api/admin/contacts', async (c) => {
   try {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, name, email, address, reason, message, created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200'
+      'SELECT id, name, email, address, reason, message, is_read, created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200'
     ).all()
     return c.json({ ok: true, contacts: results || [] })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.post('/api/admin/contacts/:id/read', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('UPDATE contact_messages SET is_read = 1 WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.post('/api/admin/contacts/:id/unread', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('UPDATE contact_messages SET is_read = 0 WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.delete('/api/admin/contacts/:id', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('DELETE FROM contact_messages WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
   } catch (e: any) {
     return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
   }

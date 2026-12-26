@@ -65,10 +65,58 @@ export function AdminPage() {
             </div>
           </div>
         </div>
+
+        {/* ======================= CONTACT FORM MESSAGES ======================= */}
+        <div class="admin-head" style="margin-top:70px">
+          <span class="kicker">YANA admin</span>
+          <h1>Contact form messages</h1>
+          <p class="lede">
+            Everything submitted through the{' '}
+            <a href="/contact" style="color:var(--terra);text-decoration:underline">
+              Contact Us
+            </a>{' '}
+            form — questions, volunteer interest, giving, and update requests. Mark messages
+            read as you work through them, or delete the ones you're done with.
+          </p>
+        </div>
+
+        <div class="admin-section-head">
+          <h2 style="font-size:1.4rem">
+            Unread <span class="count-pill" id="contactUnreadCount">0</span>
+          </h2>
+          <p class="fine">New submissions you haven't reviewed yet.</p>
+        </div>
+        <div id="contactUnreadList" class="admin-list">
+          <p class="admin-empty">Loading…</p>
+        </div>
+
+        <div class="admin-section" style="margin-top:40px">
+          <div class="admin-section-head">
+            <h2 style="font-size:1.4rem">
+              Read <span class="count-pill" id="contactReadCount">0</span>
+            </h2>
+            <p class="fine">Messages you've already reviewed.</p>
+          </div>
+          <div id="contactReadList" class="admin-list">
+            <p class="admin-empty">Loading…</p>
+          </div>
+        </div>
       </div>
 
       <template id="adminCardTemplate">
         <div class="admin-card">
+          <p class="admin-card-message"></p>
+          <div class="admin-card-meta">
+            <span class="admin-card-who"></span>
+            <span class="admin-card-when"></span>
+          </div>
+          <div class="admin-card-actions"></div>
+        </div>
+      </template>
+
+      <template id="contactCardTemplate">
+        <div class="admin-card">
+          <span class="admin-tag admin-tag-reason"></span>
           <p class="admin-card-message"></p>
           <div class="admin-card-meta">
             <span class="admin-card-who"></span>
