@@ -248,7 +248,7 @@ app.get('/api/admin/contacts', async (c) => {
 app.get('/api/admin/book-orders', async (c) => {
   try {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, book, quantity, name, email, address, message, created_at FROM book_orders ORDER BY created_at DESC LIMIT 200'
+      'SELECT id, items, total_amount, name, email, address, message, created_at FROM book_orders ORDER BY created_at DESC LIMIT 200'
     ).all()
     return c.json({ ok: true, orders: results || [] })
   } catch (e: any) {
@@ -367,19 +367,36 @@ app.post('/api/retreat-signup', async (c) => {
   }
 })
 
+// The 3 books for sale on the Resources page, with their fixed prices.
+// Used server-side to validate/recompute each order's total so the stored
+// total_amount can never be spoofed by a tampered client payload.
+const BOOK_CATALOG: Record<string, number> = {
+  'A Right Relationship: A Personalized Collection of Daily Reflections': 15,
+  "Praying with God: Gaining a Deeper Understanding of the LORD's Prayer": 5,
+  'Praise Be to God: 31 Days of Prayer and Praise': 5,
+}
+
 app.post('/api/book-orders', async (c) => {
   try {
     const body = await c.req.json()
-    const book = (body.book || '').toString().trim().slice(0, 200)
-    const quantityNum = parseInt(body.quantity, 10)
-    const quantity = Number.isFinite(quantityNum) && quantityNum > 0 ? quantityNum : 1
+    const rawItems = Array.isArray(body.items) ? body.items : []
     const name = (body.name || '').toString().trim().slice(0, 120)
     const email = (body.email || '').toString().trim().slice(0, 200)
     const address = (body.address || '').toString().trim().slice(0, 300) || null
     const message = (body.message || '').toString().trim().slice(0, 1000) || null
 
-    if (!book) {
-      return c.json({ ok: false, error: 'Please choose a book.' }, 400)
+    const items: { book: string; quantity: number; price: number }[] = []
+    for (const raw of rawItems) {
+      const book = (raw?.book || '').toString().trim().slice(0, 200)
+      const price = BOOK_CATALOG[book]
+      if (!book || price === undefined) continue
+      const quantityNum = parseInt(raw?.quantity, 10)
+      const quantity = Number.isFinite(quantityNum) && quantityNum > 0 ? quantityNum : 1
+      items.push({ book, quantity, price })
+    }
+
+    if (!items.length) {
+      return c.json({ ok: false, error: 'Please choose at least one book.' }, 400)
     }
     if (!name) {
       return c.json({ ok: false, error: 'Name is required.' }, 400)
@@ -388,10 +405,12 @@ app.post('/api/book-orders', async (c) => {
       return c.json({ ok: false, error: 'Email is required.' }, 400)
     }
 
+    const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+
     await c.env.DB.prepare(
-      'INSERT INTO book_orders (book, quantity, name, email, address, message) VALUES (?, ?, ?, ?, ?, ?)'
+      'INSERT INTO book_orders (items, total_amount, name, email, address, message) VALUES (?, ?, ?, ?, ?, ?)'
     )
-      .bind(book, quantity, name, email, address, message)
+      .bind(JSON.stringify(items), totalAmount, name, email, address, message)
       .run()
 
     return c.json({ ok: true })

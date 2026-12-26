@@ -339,60 +339,79 @@
     });
   }
 
-  // ---- resources page: book order form ----
+  // ---- resources page: book order form (supports multiple titles) ----
   var orderForm = document.getElementById('bookOrderForm');
   if (orderForm) {
-    var orderBookPick = document.getElementById('orderBookPick');
-    var orderBookInput = document.getElementById('orderBookInput');
-    var orderQuantity = document.getElementById('orderQuantity');
-    var orderTotal = document.getElementById('orderTotal');
+    var orderItemsWrap = document.getElementById('orderItems');
+    var orderItemEls = orderItemsWrap.querySelectorAll('.order-item');
+    var orderTotalAmount = document.getElementById('orderTotalAmount');
     var orderStatus = document.getElementById('orderStatus');
-    var currentPrice = 0;
+
+    var getSelectedItems = function () {
+      var items = [];
+      orderItemEls.forEach(function (itemEl) {
+        var toggle = itemEl.querySelector('.order-item-toggle');
+        var qtyInput = itemEl.querySelector('.order-item-qty');
+        if (toggle.checked) {
+          var qty = parseInt(qtyInput.value, 10) || 0;
+          var price = parseFloat(itemEl.getAttribute('data-price')) || 0;
+          items.push({
+            book: itemEl.getAttribute('data-book'),
+            quantity: qty > 0 ? qty : 1,
+            price: price,
+          });
+        }
+      });
+      return items;
+    };
 
     var updateTotal = function () {
-      var qty = parseInt(orderQuantity.value, 10) || 0;
-      if (currentPrice > 0 && qty > 0) {
-        orderTotal.style.display = '';
-        orderTotal.innerHTML = 'Total: <b>$' + (currentPrice * qty).toFixed(2) + '</b>';
-      } else {
-        orderTotal.style.display = 'none';
-      }
+      var items = getSelectedItems();
+      var total = items.reduce(function (sum, item) {
+        return sum + item.price * item.quantity;
+      }, 0);
+      orderTotalAmount.value = '$' + total.toFixed(2);
     };
 
-    var selectBook = function (pill) {
-      orderBookPick.querySelectorAll('.order-book-pill').forEach(function (p) {
-        p.classList.toggle('active', p === pill);
+    orderItemEls.forEach(function (itemEl) {
+      var toggle = itemEl.querySelector('.order-item-toggle');
+      var qtyInput = itemEl.querySelector('.order-item-qty');
+      toggle.addEventListener('change', function () {
+        qtyInput.disabled = !toggle.checked;
+        if (toggle.checked && (!qtyInput.value || parseInt(qtyInput.value, 10) < 1)) {
+          qtyInput.value = '1';
+        }
+        updateTotal();
       });
-      orderBookInput.value = pill.getAttribute('data-book');
-      currentPrice = parseFloat(pill.getAttribute('data-price')) || 0;
-      updateTotal();
-    };
-
-    orderBookPick.querySelectorAll('.order-book-pill').forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        selectBook(pill);
-      });
+      qtyInput.addEventListener('input', updateTotal);
     });
-    orderQuantity.addEventListener('input', updateTotal);
 
     // "Order this book" buttons on each book section deep-link here and
-    // preselect the matching book pill.
+    // preselect (check) the matching book, defaulting quantity to 1.
     document.querySelectorAll('.order-link').forEach(function (link) {
       link.addEventListener('click', function () {
         var bookName = link.getAttribute('data-order-book');
         if (!bookName) return;
-        var match = null;
-        orderBookPick.querySelectorAll('.order-book-pill').forEach(function (pill) {
-          if (pill.getAttribute('data-book') === bookName) match = pill;
+        orderItemEls.forEach(function (itemEl) {
+          if (itemEl.getAttribute('data-book') === bookName) {
+            var toggle = itemEl.querySelector('.order-item-toggle');
+            var qtyInput = itemEl.querySelector('.order-item-qty');
+            toggle.checked = true;
+            qtyInput.disabled = false;
+            if (!qtyInput.value || parseInt(qtyInput.value, 10) < 1) {
+              qtyInput.value = '1';
+            }
+          }
         });
-        if (match) selectBook(match);
+        updateTotal();
       });
     });
 
     orderForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!orderBookInput.value) {
-        orderStatus.textContent = 'Please choose a book above.';
+      var items = getSelectedItems();
+      if (!items.length) {
+        orderStatus.textContent = 'Please choose at least one book above.';
         return;
       }
       var submitBtn = document.getElementById('orderSubmit');
@@ -401,9 +420,13 @@
       submitBtn.disabled = true;
       orderStatus.textContent = '';
 
+      var total = items.reduce(function (sum, item) {
+        return sum + item.price * item.quantity;
+      }, 0);
+
       var payload = {
-        book: orderBookInput.value,
-        quantity: orderQuantity.value,
+        items: items,
+        total_amount: total,
         name: document.getElementById('orderName').value,
         email: document.getElementById('orderEmail').value,
         address: document.getElementById('orderAddress').value,

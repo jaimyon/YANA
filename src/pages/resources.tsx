@@ -179,26 +179,36 @@ export function ResourcesPage() {
           <div class="pane" style="padding:36px 32px">
             <form id="bookOrderForm">
               <label style="font-size:11.2px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa-soft);display:block;margin-bottom:10px">
-                Which book?
+                Which books? (choose any number)
               </label>
-              <div class="order-book-pick" id="orderBookPick">
-                <button type="button" class="order-book-pill" data-book="A Right Relationship: A Personalized Collection of Daily Reflections" data-price="15">
-                  A Right Relationship — $15
-                </button>
-                <button type="button" class="order-book-pill" data-book="Praying with God: Gaining a Deeper Understanding of the LORD's Prayer" data-price="5">
-                  Praying with God — $5
-                </button>
-                <button type="button" class="order-book-pill" data-book="Praise Be to God: 31 Days of Prayer and Praise" data-price="5">
-                  Praise Be to God — $5
-                </button>
+              <div class="order-items" id="orderItems">
+                <div class="order-item" data-book="A Right Relationship: A Personalized Collection of Daily Reflections" data-price="15">
+                  <label class="order-item-check">
+                    <input type="checkbox" class="order-item-toggle" />
+                    <span>A Right Relationship <b>— $15</b></span>
+                  </label>
+                  <input type="number" class="order-item-qty" min="1" value="1" disabled aria-label="Quantity" />
+                </div>
+                <div class="order-item" data-book="Praying with God: Gaining a Deeper Understanding of the LORD's Prayer" data-price="5">
+                  <label class="order-item-check">
+                    <input type="checkbox" class="order-item-toggle" />
+                    <span>Praying with God <b>— $5</b></span>
+                  </label>
+                  <input type="number" class="order-item-qty" min="1" value="1" disabled aria-label="Quantity" />
+                </div>
+                <div class="order-item" data-book="Praise Be to God: 31 Days of Prayer and Praise" data-price="5">
+                  <label class="order-item-check">
+                    <input type="checkbox" class="order-item-toggle" />
+                    <span>Praise Be to God <b>— $5</b></span>
+                  </label>
+                  <input type="number" class="order-item-qty" min="1" value="1" disabled aria-label="Quantity" />
+                </div>
               </div>
-              <input type="hidden" id="orderBookInput" name="book" required />
 
               <div class="field">
-                <label for="orderQuantity">Quantity</label>
-                <input id="orderQuantity" name="quantity" type="number" min="1" value="1" required />
+                <label for="orderTotalAmount">Total amount</label>
+                <input id="orderTotalAmount" name="total_amount" type="text" value="$0.00" readonly />
               </div>
-              <p class="order-total" id="orderTotal" style="display:none"></p>
 
               <div class="field">
                 <label for="orderName">Name</label>
