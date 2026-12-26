@@ -56,8 +56,7 @@ export function AboutPage() {
                   In my life before Christ, I practiced passionate obedience without hesitation. I
                   satisfied the desires of my heart, which included committing adultery and smoking
                   marijuana. In 47 years I had five beautiful children, three miserable marriages,
-                  10 years of physical, mental, and emotional abuse, 10 years of sexual and mental
-                  abuse for my three daughters, and 10 years of emotional distress for my two sons.
+                  10 years of physical, mental, and emotional abuse.
                   At the end of it all, I was empty, disillusioned, and sick of myself. I needed
                   something or someone to fill the hole in my gut. I even thought going back to
                   church might help. Then my youngest daughter invited me to go to church with her.
@@ -85,7 +84,7 @@ export function AboutPage() {
                 </div>
                 <h3>Gilda Taylor</h3>
                 <span class="board-role">President</span>
-                <p>[Placeholder] Founder and visionary of YANA Ministries.</p>
+                <p>[Placeholder] Founder and visionary of YANA Ministries since 2004.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
