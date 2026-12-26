@@ -85,6 +85,15 @@ export function ContactPage() {
                   />
                 </div>
                 <div class="field">
+                  <label for="caddress">Address (or leave blank)</label>
+                  <input
+                    id="caddress"
+                    name="address"
+                    type="text"
+                    placeholder="Street, city, state, ZIP"
+                  />
+                </div>
+                <div class="field">
                   <label for="cmessage" id="messageLabel">
                     Your message
                   </label>

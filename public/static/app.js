@@ -148,6 +148,7 @@
       var payload = {
         name: document.getElementById('cname').value,
         email: document.getElementById('cemail').value,
+        address: document.getElementById('caddress').value,
         reason: reasonInput.value,
         message: messageField.value,
         share_on_wall:

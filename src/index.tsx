@@ -237,7 +237,7 @@ app.delete('/api/admin/prayers/:id', async (c) => {
 app.get('/api/admin/contacts', async (c) => {
   try {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, name, email, reason, message, created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200'
+      'SELECT id, name, email, address, reason, message, created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200'
     ).all()
     return c.json({ ok: true, contacts: results || [] })
   } catch (e: any) {
@@ -289,13 +289,14 @@ app.post('/api/contact', async (c) => {
     const body = await c.req.json()
     const name = (body.name || '').toString().trim().slice(0, 120) || null
     const email = (body.email || '').toString().trim().slice(0, 200) || null
+    const address = (body.address || '').toString().trim().slice(0, 300) || null
     const reason = (body.reason || 'question').toString().trim().slice(0, 40)
     const message = (body.message || '').toString().trim().slice(0, 2000) || null
 
     await c.env.DB.prepare(
-      'INSERT INTO contact_messages (name, email, reason, message) VALUES (?, ?, ?, ?)'
+      'INSERT INTO contact_messages (name, email, address, reason, message) VALUES (?, ?, ?, ?, ?)'
     )
-      .bind(name, email, reason, message)
+      .bind(name, email, address, reason, message)
       .run()
 
     // If this was a prayer request and the user chose to share it on the garden,
