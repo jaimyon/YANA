@@ -101,6 +101,42 @@ export function AdminPage() {
             <p class="admin-empty">Loading…</p>
           </div>
         </div>
+
+        {/* ======================= BOOK ORDERS ======================= */}
+        <div class="admin-head" style="margin-top:70px">
+          <span class="kicker">YANA admin</span>
+          <h1>Book orders</h1>
+          <p class="lede">
+            Orders placed through the{' '}
+            <a href="/resources#order-form" style="color:var(--terra);text-decoration:underline">
+              Resources
+            </a>{' '}
+            page's "Order a book" form. Mark an order fulfilled once it's been shipped or handed
+            off, or delete one once it's no longer needed.
+          </p>
+        </div>
+
+        <div class="admin-section-head">
+          <h2 style="font-size:1.4rem">
+            Open <span class="count-pill" id="orderOpenCount">0</span>
+          </h2>
+          <p class="fine">Orders waiting to be fulfilled.</p>
+        </div>
+        <div id="orderOpenList" class="admin-list">
+          <p class="admin-empty">Loading…</p>
+        </div>
+
+        <div class="admin-section" style="margin-top:40px">
+          <div class="admin-section-head">
+            <h2 style="font-size:1.4rem">
+              Fulfilled <span class="count-pill" id="orderFulfilledCount">0</span>
+            </h2>
+            <p class="fine">Orders already shipped or handed off.</p>
+          </div>
+          <div id="orderFulfilledList" class="admin-list">
+            <p class="admin-empty">Loading…</p>
+          </div>
+        </div>
       </div>
 
       <template id="adminCardTemplate">
@@ -117,6 +153,18 @@ export function AdminPage() {
       <template id="contactCardTemplate">
         <div class="admin-card">
           <span class="admin-tag admin-tag-reason"></span>
+          <p class="admin-card-message"></p>
+          <div class="admin-card-meta">
+            <span class="admin-card-who"></span>
+            <span class="admin-card-when"></span>
+          </div>
+          <div class="admin-card-actions"></div>
+        </div>
+      </template>
+
+      <template id="orderCardTemplate">
+        <div class="admin-card">
+          <span class="admin-tag admin-tag-total"></span>
           <p class="admin-card-message"></p>
           <div class="admin-card-meta">
             <span class="admin-card-who"></span>

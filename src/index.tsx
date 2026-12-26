@@ -278,9 +278,39 @@ app.delete('/api/admin/contacts/:id', async (c) => {
 app.get('/api/admin/book-orders', async (c) => {
   try {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, items, total_amount, name, email, address, message, created_at FROM book_orders ORDER BY created_at DESC LIMIT 200'
+      'SELECT id, items, total_amount, name, email, address, message, is_fulfilled, created_at FROM book_orders ORDER BY created_at DESC LIMIT 200'
     ).all()
     return c.json({ ok: true, orders: results || [] })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.post('/api/admin/book-orders/:id/fulfill', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('UPDATE book_orders SET is_fulfilled = 1 WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.post('/api/admin/book-orders/:id/unfulfill', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('UPDATE book_orders SET is_fulfilled = 0 WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.delete('/api/admin/book-orders/:id', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('DELETE FROM book_orders WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
   } catch (e: any) {
     return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
   }

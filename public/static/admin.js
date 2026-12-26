@@ -232,6 +232,114 @@
 
   loadContacts();
 
+  // ---- book orders ----
+  var orderOpenList = document.getElementById('orderOpenList');
+  var orderFulfilledList = document.getElementById('orderFulfilledList');
+  var orderOpenCount = document.getElementById('orderOpenCount');
+  var orderFulfilledCount = document.getElementById('orderFulfilledCount');
+  var orderTemplate = document.getElementById('orderCardTemplate');
+
+  function formatCurrency(n) {
+    var num = Number(n);
+    if (!isFinite(num)) num = 0;
+    return '$' + num.toFixed(2);
+  }
+
+  function renderOrderCard(order, mode) {
+    var node = orderTemplate.content.cloneNode(true);
+    var card = node.querySelector('.admin-card');
+    node.querySelector('.admin-tag-total').textContent = 'Total: ' + formatCurrency(order.total_amount);
+
+    var items = [];
+    try {
+      items = JSON.parse(order.items) || [];
+    } catch (e) {
+      items = [];
+    }
+
+    var lines = items.map(function (it) {
+      return it.quantity + ' x ' + it.book + ' (' + formatCurrency(it.price) + ' each)';
+    });
+    if (order.email) lines.push('Email: ' + order.email);
+    if (order.address) lines.push('Mailing address: ' + order.address);
+    if (order.message) lines.push('Note: ' + order.message);
+    node.querySelector('.admin-card-message').textContent = lines.join('\n');
+    node.querySelector('.admin-card-message').style.whiteSpace = 'pre-line';
+
+    node.querySelector('.admin-card-who').textContent = '— ' + (order.name || 'Anonymous');
+    node.querySelector('.admin-card-when').textContent = timeAgo(order.created_at);
+
+    var actions = node.querySelector('.admin-card-actions');
+
+    if (mode === 'open') {
+      actions.appendChild(
+        makeButton('Mark fulfilled', 'admin-btn-approve', function () {
+          setBusy(card, true);
+          fetch('/api/admin/book-orders/' + order.id + '/fulfill', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function () { loadOrders(); })
+            .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+        })
+      );
+    } else {
+      actions.appendChild(
+        makeButton('Mark open', 'admin-btn-unpublish', function () {
+          setBusy(card, true);
+          fetch('/api/admin/book-orders/' + order.id + '/unfulfill', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function () { loadOrders(); })
+            .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+        })
+      );
+    }
+    actions.appendChild(
+      makeButton('Delete', 'admin-btn-delete', function () {
+        if (!confirm('Delete this order permanently?')) return;
+        setBusy(card, true);
+        fetch('/api/admin/book-orders/' + order.id, { method: 'DELETE' })
+          .then(function (r) { return r.json(); })
+          .then(function () { loadOrders(); })
+          .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+      })
+    );
+
+    return node;
+  }
+
+  function loadOrders() {
+    if (!orderOpenList || !orderFulfilledList) return;
+    fetch('/api/admin/book-orders')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var all = (data && data.orders) || [];
+        var open = all.filter(function (o) { return !o.is_fulfilled; });
+        var fulfilled = all.filter(function (o) { return !!o.is_fulfilled; });
+
+        orderOpenCount.textContent = open.length;
+        orderFulfilledCount.textContent = fulfilled.length;
+
+        orderOpenList.innerHTML = '';
+        if (open.length === 0) {
+          orderOpenList.innerHTML = '<p class="admin-empty">No open orders.</p>';
+        } else {
+          open.forEach(function (o) { orderOpenList.appendChild(renderOrderCard(o, 'open')); });
+        }
+
+        orderFulfilledList.innerHTML = '';
+        if (fulfilled.length === 0) {
+          orderFulfilledList.innerHTML = '<p class="admin-empty">No fulfilled orders yet.</p>';
+        } else {
+          fulfilled.forEach(function (o) { orderFulfilledList.appendChild(renderOrderCard(o, 'fulfilled')); });
+        }
+      })
+      .catch(function () {
+        orderOpenList.innerHTML = '<p class="admin-empty">Could not load orders.</p>';
+        orderFulfilledList.innerHTML = '';
+      });
+  }
+
+  loadOrders();
+
   var addForm = document.getElementById('adminAddForm');
   if (addForm) {
     addForm.addEventListener('submit', function (e) {
