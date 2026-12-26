@@ -316,6 +316,27 @@ app.delete('/api/admin/book-orders/:id', async (c) => {
   }
 })
 
+app.get('/api/admin/newsletter-signups', async (c) => {
+  try {
+    const { results } = await c.env.DB.prepare(
+      'SELECT id, name, email, wants_newsletter, wants_booklet, mailing_address, created_at FROM newsletter_signups ORDER BY created_at DESC LIMIT 500'
+    ).all()
+    return c.json({ ok: true, signups: results || [] })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
+app.delete('/api/admin/newsletter-signups/:id', async (c) => {
+  try {
+    const id = c.req.param('id')
+    await c.env.DB.prepare('DELETE FROM newsletter_signups WHERE id = ?').bind(id).run()
+    return c.json({ ok: true })
+  } catch (e: any) {
+    return c.json({ ok: false, error: e?.message || 'Unknown error' }, 500)
+  }
+})
+
 // ======================= PUBLIC API ROUTES =======================
 
 app.post('/api/prayer-requests', async (c) => {

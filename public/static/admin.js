@@ -340,6 +340,78 @@
 
   loadOrders();
 
+  // ---- newsletter & booklet signups ----
+  var newsletterList = document.getElementById('newsletterList');
+  var bookletList = document.getElementById('bookletList');
+  var newsletterCount = document.getElementById('newsletterCount');
+  var bookletCount = document.getElementById('bookletCount');
+  var signupTemplate = document.getElementById('signupCardTemplate');
+
+  function renderSignupCard(s) {
+    var node = signupTemplate.content.cloneNode(true);
+    var card = node.querySelector('.admin-card');
+
+    var lines = ['Email: ' + s.email];
+    var wants = [];
+    if (s.wants_newsletter) wants.push('Weekly newsletter');
+    if (s.wants_booklet) wants.push('Monthly booklet');
+    if (wants.length) lines.push(wants.join(' + '));
+    if (s.mailing_address) lines.push('Mailing address: ' + s.mailing_address);
+    node.querySelector('.admin-card-message').textContent = lines.join('\n');
+    node.querySelector('.admin-card-message').style.whiteSpace = 'pre-line';
+
+    node.querySelector('.admin-card-who').textContent = '— ' + (s.name || 'Anonymous');
+    node.querySelector('.admin-card-when').textContent = timeAgo(s.created_at);
+
+    var actions = node.querySelector('.admin-card-actions');
+    actions.appendChild(
+      makeButton('Delete', 'admin-btn-delete', function () {
+        if (!confirm('Delete this signup permanently?')) return;
+        setBusy(card, true);
+        fetch('/api/admin/newsletter-signups/' + s.id, { method: 'DELETE' })
+          .then(function (r) { return r.json(); })
+          .then(function () { loadSignups(); })
+          .catch(function () { setBusy(card, false); alert('Something went wrong.'); });
+      })
+    );
+
+    return node;
+  }
+
+  function loadSignups() {
+    if (!newsletterList || !bookletList) return;
+    fetch('/api/admin/newsletter-signups')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var all = (data && data.signups) || [];
+        var newsletter = all.filter(function (s) { return !!s.wants_newsletter; });
+        var booklet = all.filter(function (s) { return !!s.wants_booklet; });
+
+        newsletterCount.textContent = newsletter.length;
+        bookletCount.textContent = booklet.length;
+
+        newsletterList.innerHTML = '';
+        if (newsletter.length === 0) {
+          newsletterList.innerHTML = '<p class="admin-empty">No newsletter signups yet.</p>';
+        } else {
+          newsletter.forEach(function (s) { newsletterList.appendChild(renderSignupCard(s)); });
+        }
+
+        bookletList.innerHTML = '';
+        if (booklet.length === 0) {
+          bookletList.innerHTML = '<p class="admin-empty">No booklet signups yet.</p>';
+        } else {
+          booklet.forEach(function (s) { bookletList.appendChild(renderSignupCard(s)); });
+        }
+      })
+      .catch(function () {
+        newsletterList.innerHTML = '<p class="admin-empty">Could not load signups.</p>';
+        bookletList.innerHTML = '';
+      });
+  }
+
+  loadSignups();
+
   var addForm = document.getElementById('adminAddForm');
   if (addForm) {
     addForm.addEventListener('submit', function (e) {

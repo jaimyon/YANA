@@ -137,6 +137,38 @@ export function AdminPage() {
             <p class="admin-empty">Loading…</p>
           </div>
         </div>
+
+        {/* ======================= NEWSLETTER & BOOKLET SIGNUPS ======================= */}
+        <div class="admin-head" style="margin-top:70px">
+          <span class="kicker">YANA admin</span>
+          <h1>Newsletter &amp; booklet signups</h1>
+          <p class="lede">
+            Everyone who signed up through the "Sign Up For Newsletter" panel in the footer
+            contact form, for the weekly email newsletter and/or the monthly messages booklet.
+          </p>
+        </div>
+
+        <div class="admin-section-head">
+          <h2 style="font-size:1.4rem">
+            Newsletter <span class="count-pill" id="newsletterCount">0</span>
+          </h2>
+          <p class="fine">Signed up for the weekly email newsletter.</p>
+        </div>
+        <div id="newsletterList" class="admin-list">
+          <p class="admin-empty">Loading…</p>
+        </div>
+
+        <div class="admin-section" style="margin-top:40px">
+          <div class="admin-section-head">
+            <h2 style="font-size:1.4rem">
+              Monthly booklet <span class="count-pill" id="bookletCount">0</span>
+            </h2>
+            <p class="fine">Signed up to receive the mailed monthly messages booklet.</p>
+          </div>
+          <div id="bookletList" class="admin-list">
+            <p class="admin-empty">Loading…</p>
+          </div>
+        </div>
       </div>
 
       <template id="adminCardTemplate">
@@ -165,6 +197,17 @@ export function AdminPage() {
       <template id="orderCardTemplate">
         <div class="admin-card">
           <span class="admin-tag admin-tag-total"></span>
+          <p class="admin-card-message"></p>
+          <div class="admin-card-meta">
+            <span class="admin-card-who"></span>
+            <span class="admin-card-when"></span>
+          </div>
+          <div class="admin-card-actions"></div>
+        </div>
+      </template>
+
+      <template id="signupCardTemplate">
+        <div class="admin-card">
           <p class="admin-card-message"></p>
           <div class="admin-card-meta">
             <span class="admin-card-who"></span>
