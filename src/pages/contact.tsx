@@ -10,8 +10,7 @@ export function ContactPage() {
           </span>
           <h1>Contact Us.</h1>
           <p class="lede center" style="margin-left:auto;margin-right:auto">
-            One form, four doors. Tell us why you're reaching out and we'll make sure the
-            right person gets back to you — usually within a day or two.
+            One form, four doors. Tell us why you're reaching out and we'll make sure we get back to you — usually within a day or two.
           </p>
         </div>
       </section>
@@ -25,26 +24,22 @@ export function ContactPage() {
               Ask a question, offer your time, <span class="em" style="color:var(--sunflower)">support the work</span>, or just say hello.
             </h2>
             <p style="margin-top:18px;max-width:46ch">
-              One form, four doors. Tell us why you're reaching out and we'll make sure the
-              right person gets back to you — usually within a day or two. If it's a prayer
-              request, our prayer team reads every single one, every morning.
+              One form, four doors. Tell us why you're reaching out and we'll make sure we get back to you — usually within a day or two. If it's a prayer
+              request, our team reads every single one.
             </p>
             <ul style="list-style:none;margin:28px 0 0;padding:0;font-size:14.6px;color:#D9C3AA">
               <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)">
-                💬 <b style="color:#fff">Have a question?</b> About Sundays, kids check-in,
-                anything.
+                💬 <b style="color:#fff">Have a question?</b> About anything.
               </li>
               <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)">
-                🙌 <b style="color:#fff">Want to volunteer?</b> We'll connect you with a team
-                that fits.
+                🙌 <b style="color:#fff">Want to volunteer?</b> We will seek the best fit of your skills and our ministry needs.
               </li>
               <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)">
                 🧡 <b style="color:#fff">Want to support YANA?</b> We'll walk you through ways
                 to give.
               </li>
               <li style="padding:10px 0">
-                📬 <b style="color:#fff">Just want updates?</b> We'll add you to our weekly
-                note — no spam, ever.
+                📬 <b style="color:#fff">Just want updates?</b> Send us a message and we'll be sure to get back to you.
               </li>
             </ul>
           </div>
@@ -114,7 +109,7 @@ export function ContactPage() {
                       <a href="/prayer-garden" style="color:var(--sunflower);text-decoration:underline">
                         Prayer Garden
                       </a>{' '}
-                      — uncheck to keep it just between you and our prayer team.
+                      — uncheck to keep it just between you and our team.
                     </span>
                   </label>
                 </div>
@@ -144,7 +139,7 @@ export function ContactPage() {
               aria-expanded="false"
               aria-controls="newsletterPanel"
             >
-              📬 Sign Up For Newsletter
+              📬 Sign Up For YANA Resources
             </button>
 
             <div id="newsletterPanel" style="display:none;margin-top:18px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)">
