@@ -140,8 +140,7 @@ export function ResourcesPage() {
             <span class="kicker" style="justify-content:center">Beyond our own pages</span>
             <h2>A few other tools worth having on your shelf.</h2>
             <p class="lede" style="margin-top:18px">
-              Alongside YANA's own books, here are a few trusted resources that many in our
-              community keep close at hand for study and prayer.
+              Alongside YANA's own books, here are a few trusted resources that many people keep close at hand for study and prayer.
             </p>
           </div>
           <div class="notes" style="grid-template-columns:repeat(2,1fr)">
