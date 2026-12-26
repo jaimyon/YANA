@@ -12,7 +12,7 @@ export function LadiesRetreatPage() {
           </span>
           <h1>Step away for a weekend. Come back renewed.</h1>
           <p class="lede center" style="margin-left:auto;margin-right:auto">
-            A weekend of worship, rest, and real conversation with women who will remember your name long after the
+            A weekend of worship, rest, and real conversation with women who will remember your time together long after the
             weekend ends.
           </p>
         </div>
@@ -81,13 +81,13 @@ export function LadiesRetreatPage() {
           <div class="notes">
             <div class="note">
               <p>
-                "I was able to relax adn let God minister to me."
+                "I was able to relax and let God minister to me."
               </p>
               <div class="who">— Retreat guest, 2023</div>
             </div>
             <div class="note">
               <p>
-                "It gave me ample tiem to fix my eyes on Jesus."
+                "It gave me ample time to fix my eyes on Jesus."
               </p>
               <div class="who">— Retreat guest, 2023</div>
             </div>
@@ -99,13 +99,13 @@ export function LadiesRetreatPage() {
             </div>
             <div class="note">
               <p>
-                "God gave me a change of heart for something I was dealing with."
+                "I needed to be renewed and I loved every minute, especially the music."
               </p>
-              <div class="who">— Retreat guest, 2022</div>
+              <div class="who">— Retreat guest, 2024</div>
             </div>
             <div class="note">
               <p>
-                "I needed to be renewed and I loved every minute, especially the music."
+                "It was an opportunity to unplug from the stress and busyness of the day-to-day and to pursue rest and peace and God's love for me."
               </p>
               <div class="who">— Retreat guest, 2024</div>
             </div>
@@ -117,15 +117,15 @@ export function LadiesRetreatPage() {
             </div>
             <div class="note">
               <p>
-                "It was an opportunity to unplug from the stress and busyness of the day-to-day adn to pursue rest and peace and God's love for me."
+                "The crafts were a creative and fun way to spend time with each other."
               </p>
-              <div class="who">— Retreat guest, 2024</div>
+              <div class="who">— Retreat guest, 2026</div>
             </div>
             <div class="note">
               <p>
-                "I liked meeting the lovely ladies and just about everything else!"
+                "I felt as if God was speaking directly to me."
               </p>
-              <div class="who">— Retreat guest, 2024</div>
+              <div class="who">— Retreat guest, 2026</div>
             </div>
           </div>
           <p class="pull-quote" style="text-align:center;margin-top:44px">
