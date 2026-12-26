@@ -53,13 +53,13 @@ export function PrayerGardenPage({ prayers }: { prayers: PrayerRow[] }) {
                 <div class="field">
                   <label style="display:flex;align-items:flex-start;gap:10px;text-transform:none;font-weight:500;font-size:13.6px;letter-spacing:0;color:#D9C3AA;cursor:pointer">
                     <input type="checkbox" id="pwPublic" checked style="width:auto;margin-top:3px" />
-                    <span>Share this in the public garden (otherwise it will only be shared with our prayer team)</span>
+                    <span>Share this in the public garden (otherwise it will only be shared with our team)</span>
                   </label>
                 </div>
                 <button class="btn btn-solid" type="submit" style="margin-top:18px;width:100%;justify-content:center">
                   Share a request
                 </button>
-                <p class="fine">We read every request, every morning, and approve it before it appears here.</p>
+                <p class="fine">We read every request and approve it before it appears here.</p>
                 <p class="fine" id="pwStatus" style="display:none"></p>
               </form>
             </div>
