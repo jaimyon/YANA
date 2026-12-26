@@ -12,10 +12,11 @@
   - Resources page (A Right Relationship $15, Praying with God $5, Praise Be to God $5, plus an Other Suggestions list of general study tools) with the same 4-up card grid + detail-section pattern as Services, plus a multi-item **Order a book** form just above the "Have a question about these resources?" CTA — customers can check off any combination of the three books, pick a quantity for each, and see a live, server-verified total before submitting
   - Dedicated Annual Ladies Retreat page (`/ladies-retreat`) with a photo gallery, guest testimonials, and its own sign-up form (stored in Cloudflare D1); the Services page's retreat "More Information" button links directly to it
   - "Sign Up For Newsletter" panel inside the shared footer contact form on every page — checkboxes for the weekly email newsletter and the monthly booklet, with a mailing address field that only appears (and becomes required) once the booklet checkbox is checked; signups are stored in Cloudflare D1
-  - Password-protected admin page (`/admin`, HTTP Basic Auth) with three moderation panels:
+  - Password-protected admin page (`/admin`, HTTP Basic Auth) with four moderation panels:
     - **Prayer Garden moderation** — review pending prayer requests, approve/unpublish, or publish a note directly
     - **Contact form messages** — browse every Contact Us submission split into Unread / Read lists, mark messages read or unread, and delete ones you're done with
     - **Book orders** — browse every Resources-page book order split into Open / Fulfilled lists, showing each order's items, quantities, total, buyer info, and mailing address; mark orders fulfilled/open, or delete ones you're done with
+    - **Newsletter & booklet signups** — browse everyone who signed up for the weekly email newsletter and/or the monthly messages booklet (a signup can appear in both lists), showing name, email, and mailing address when provided; delete signups as needed
   - Licensed, vetted photography throughout (sourced via `image_search`, screened with `understand_images` to exclude AI/cartoon-looking results)
 
 ## URLs
@@ -35,7 +36,7 @@
 | GET | `/resources` | Resources page (A Right Relationship, Praying with God, Praise Be to God, Other Suggestions, multi-item Order a book form) |
 | GET | `/ladies-retreat` | Dedicated Annual Ladies Retreat page (intro, picture gallery, testimonials, sign-up form) |
 | GET | `/contact` | Dedicated Contact Us page (shared "Let's connect" form incl. optional address + newsletter signup panel). Accepts `?reason=question\|volunteer\|give\|prayer\|updates` to preselect a reason pill |
-| GET | `/admin` | Password-protected (Basic Auth) admin page: Prayer Garden moderation + Contact form messages + Book orders |
+| GET | `/admin` | Password-protected (Basic Auth) admin page: Prayer Garden moderation + Contact form messages + Book orders + Newsletter & booklet signups |
 | POST | `/api/prayer-requests` | Body: `{ name?, message, is_public? }` → inserts into `prayer_requests` |
 | POST | `/api/contact` | Body: `{ name?, email?, address?, reason, message?, share_on_wall? }` → inserts into `contact_messages`; if `reason === 'prayer'` and `share_on_wall` is true, also inserts into `prayer_requests` |
 | POST | `/api/newsletter` | Body: `{ name, email, wants_newsletter?, wants_booklet?, mailing_address? }` → inserts into `newsletter_signups`. Requires `name` and `email`; requires `mailing_address` when `wants_booklet` is true (enforced both client- and server-side) |
@@ -50,6 +51,8 @@
 | POST | `/api/admin/book-orders/:id/fulfill` | Marks a book order fulfilled |
 | POST | `/api/admin/book-orders/:id/unfulfill` | Marks a book order open (not yet fulfilled) |
 | DELETE | `/api/admin/book-orders/:id` | Deletes a book order |
+| GET | `/api/admin/newsletter-signups` | Returns all newsletter/booklet signups (`name`, `email`, `wants_newsletter`, `wants_booklet`, `mailing_address`, `created_at`) |
+| DELETE | `/api/admin/newsletter-signups/:id` | Deletes a newsletter/booklet signup |
 
 ## Data Architecture
 - **Storage**: Cloudflare D1 (SQLite), binding name `DB` — local database `webapp-production`, production database `f73417bb-e976-46ad-b152-108a8f352be3-db`
@@ -80,7 +83,7 @@
 - **Tech Stack**: Hono + TypeScript (JSX) + Cloudflare D1 + vanilla CSS/JS, Vite build, Wrangler
 - **Secrets set in production**: `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL`
 - **Known gap**: `RESEND_API_KEY` is not set in production (the key on file returns 401/invalid) — contact-form/prayer-request email notifications don't send, but all submissions are still stored correctly in D1 regardless.
-- **Last Updated**: 2026-12-26 (Added Book orders admin section: fulfilled/open/delete management for Resources-page book orders)
+- **Last Updated**: 2026-12-26 (Added Newsletter & booklet signups admin section: view/delete management for newsletter and monthly booklet signups)
 
 ## Known Follow-ups
 - `RESEND_API_KEY` needs a valid key before email notifications (contact form / prayer requests) will actually send.
