@@ -92,7 +92,7 @@ export function AboutPage() {
                 </div>
                 <h3>Rosalind Yoder</h3>
                 <span class="board-role">Vice President</span>
-                <p>[Placeholder] Serving YANA Ministries since its founding, guiding vision and strategy.</p>
+                <p>Serving YANA Ministries since its founding, guiding vision and strategy.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
@@ -100,7 +100,7 @@ export function AboutPage() {
                 </div>
                 <h3>Tzan Parker</h3>
                 <span class="board-role">Director</span>
-                <p>[Placeholder] Oversees day to day needs and manages assets for the ministry.</p>
+                <p>Coordinates marketing and assists with planning and implementation for events.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
@@ -108,7 +108,7 @@ export function AboutPage() {
                 </div>
                 <h3>Tvan Simmons</h3>
                 <span class="board-role">Secretary</span>
-                <p>[Placeholder] Keeps the board organized and connected to the wider congregation.</p>
+                <p>Manages and maintains YANA records and assists with event planning and strategy.</p>
               </div>
             </div>
           </div>
