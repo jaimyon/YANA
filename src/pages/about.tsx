@@ -84,7 +84,7 @@ export function AboutPage() {
                 </div>
                 <h3>Gilda Taylor</h3>
                 <span class="board-role">President</span>
-                <p>[Placeholder] Founder and visionary of YANA Ministries since 2004.</p>
+                <p>Founder and visionary of YANA Ministries since 2004.</p>
               </div>
               <div class="board-card">
                 <div class="board-avatar">
